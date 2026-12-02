@@ -4,10 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Jodhi Elanthiraiyan">
-  <title>Jodhi | Developer Portfolio</title>
+
+  <meta name="description" content="Jodhi Elanthiraiyan - Computer Science student, aspiring developer and cybersecurity enthusiast.">
+
+  <meta name="theme-color" content="#080b14">
+
+  <title>Jodhi Elanthiraiyan | Developer Portfolio</title>
 
   <style>
+    /* ===== GLOBAL SETTINGS ===== */
+
+    :root {
+      --bg: #080b14;
+      --bg-light: #101625;
+      --card: #111827;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --white: #f4f4f8;
+      --muted: #a1a1b5;
+      --border: rgba(167, 139, 250, 0.17);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -16,17 +33,11 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #080810;
-      color: #f5f5f5;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
-    }
-
-    :root {
-      --accent: #a78bfa;
-      --background: #080810;
-      --card: #151522;
-      --muted: #aaaabd;
+      overflow-x: hidden;
     }
 
     a {
@@ -34,125 +45,284 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    .accent {
+      color: var(--purple);
+    }
+
+    .section {
+      padding: 100px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 650px;
+    }
+
+    /* ===== BACKGROUND EFFECT ===== */
+
+    .background-glow {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: var(--purple);
+      filter: blur(150px);
+      opacity: 0.09;
+      top: 15%;
+      right: -180px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== NAVIGATION ===== */
+
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(8, 8, 16, 0.92);
-      border-bottom: 1px solid #252536;
-      backdrop-filter: blur(12px);
+      z-index: 100;
+      background: rgba(8, 11, 20, 0.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
     }
 
     nav {
-      max-width: 1100px;
-      margin: auto;
-      padding: 18px 24px;
+      min-height: 75px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: var(--accent);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
     }
 
-    nav ul {
+    .logo span {
+      color: var(--purple);
+    }
+
+    .nav-links {
       display: flex;
+      align-items: center;
+      gap: 27px;
       list-style: none;
-      gap: 25px;
     }
 
-    nav ul a:hover {
-      color: var(--accent);
-    }
-
-    section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 85px 24px;
-    }
-
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .tag {
-      color: var(--accent);
-      letter-spacing: 2px;
-      font-size: 13px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.15;
-      margin: 18px 0;
-    }
-
-    h1 span, h2 span {
-      color: var(--accent);
-    }
-
-    .hero p {
-      max-width: 620px;
+    .nav-links a {
       color: var(--muted);
-      font-size: 18px;
+      font-size: 14px;
+      transition: 0.3s;
     }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ===== BUTTONS ===== */
 
     .btn {
       display: inline-block;
-      margin-top: 28px;
       padding: 12px 25px;
-      background: var(--accent);
-      color: #100b20;
       border-radius: 7px;
-      font-weight: bold;
+      background: linear-gradient(110deg, var(--purple), var(--cyan));
+      color: #080b14;
+      font-weight: 700;
       transition: 0.3s;
     }
 
     .btn:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 25px #a78bfa44;
+      box-shadow: 0 8px 25px rgba(167, 139, 250, 0.25);
     }
 
-    h2 {
-      font-size: 34px;
-      margin-bottom: 25px;
+    .btn-outline {
+      display: inline-block;
+      padding: 11px 24px;
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      border-radius: 7px;
+      transition: 0.3s;
     }
 
-    .description {
-      color: var(--muted);
-      max-width: 750px;
+    .btn-outline:hover {
+      background: var(--purple);
+      color: #080b14;
     }
 
-    .skills, .projects {
+    /* ===== HERO SECTION ===== */
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-top: 30px;
+      grid-template-columns: 1.5fr 1fr;
+      align-items: center;
+      gap: 55px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    .hero h2 {
+      font-size: clamp(19px, 3vw, 27px);
+      color: var(--purple);
+      margin-bottom: 18px;
+      min-height: 42px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ===== PROFILE PLACEHOLDER ===== */
+
+    .profile-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-circle {
+      width: 255px;
+      height: 255px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(140deg, var(--purple), var(--cyan));
+      padding: 4px;
+      box-shadow: 0 0 55px rgba(167, 139, 250, 0.2);
+    }
+
+    .profile-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 5px solid var(--bg);
+    }
+
+    .profile-inner strong {
+      font-size: 75px;
+      line-height: 1.2;
+      color: var(--purple);
+    }
+
+    .profile-inner span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    /* ===== ABOUT ===== */
+
+    .about-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 14px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .education {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(34, 211, 238, 0.05);
+    }
+
+    .education strong {
+      color: var(--cyan);
+    }
+
+    /* ===== SKILLS ===== */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid #29293b;
+      border: 1px solid var(--border);
+      padding: 25px;
       border-radius: 12px;
-      padding: 24px;
-      transition: 0.3s;
+      transition: 0.3s ease;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent);
+      transform: translateY(-6px);
+      border-color: var(--purple);
+      box-shadow: 0 10px 30px rgba(167, 139, 250, 0.08);
+    }
+
+    .card-icon {
+      font-size: 27px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
-      color: var(--accent);
+      color: var(--purple);
       margin-bottom: 10px;
     }
 
@@ -161,44 +331,180 @@
       font-size: 14px;
     }
 
-    .project-link {
-      display: inline-block;
-      margin-top: 15px;
-      color: var(--accent);
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .skill-tags span {
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.15);
+      border-radius: 20px;
+    }
+
+    /* ===== PROJECTS ===== */
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 225px;
+    }
+
+    .project-card .project-link {
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--cyan);
       font-size: 14px;
+      display: inline-block;
     }
 
-    .contact {
+    /* ===== EDUCATION ===== */
+
+    .education-card {
+      border-left: 3px solid var(--purple);
+    }
+
+    .education-card small {
+      color: var(--cyan);
+    }
+
+    /* ===== CONTACT ===== */
+
+    .contact-box {
+      background: linear-gradient(
+        130deg,
+        rgba(167, 139, 250, 0.10),
+        rgba(34, 211, 238, 0.06)
+      );
+      border: 1px solid var(--border);
+      padding: 45px 25px;
       text-align: center;
+      border-radius: 15px;
     }
 
-    .contact p {
+    .contact-box p {
       color: var(--muted);
+      margin: 15px 0 25px;
     }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--cyan);
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--purple);
+      color: var(--bg);
+    }
+
+    /* ===== FOOTER ===== */
 
     footer {
+      padding: 25px 0;
       text-align: center;
-      padding: 25px;
-      border-top: 1px solid #252536;
+      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    @media (max-width: 650px) {
+    /* ===== SCROLL ANIMATIONS ===== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+
+    @media (max-width: 750px) {
+      .menu-toggle {
+        display: block;
+      }
+
       nav {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav ul {
-        gap: 14px;
         flex-wrap: wrap;
-        justify-content: center;
-        font-size: 13px;
+        padding: 15px 0;
       }
 
-      section {
-        padding: 65px 20px;
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 65px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .profile-wrapper {
+        grid-row: 1;
+      }
+
+      .profile-circle {
+        width: 185px;
+        height: 185px;
+      }
+
+      .profile-inner strong {
+        font-size: 55px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+    }
+
+    /* Respect accessibility settings */
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
@@ -206,143 +512,490 @@
 
 <body>
 
-  <header>
-    <nav>
-      <a href="#home" class="logo">JODHI.</a>
+  <div class="background-glow"></div>
 
-      <ul>
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="container">
+
+      <a href="#home" class="logo">JODHI<span>.</span></a>
+
+      <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰ Menu
+      </button>
+
+      <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+
     </nav>
   </header>
 
   <main>
 
-    <section class="hero" id="home">
-  <p class="tag">Computer Science Engineering Student</p>
+    <!-- HERO SECTION -->
 
-  <h1>Hi, I'm <span>Jodhi</span>.<br>
-    Aspiring Developer.
-  </h1>
+    <section class="hero container" id="home">
 
-  <p>
-    I'm a B.E. Computer Science and Engineering
-    student at V.S.B College of Engineering
-    Technical Campus, currently in my second year.
-    I'm passionate about programming, technology
-    and cybersecurity.
-  </p>
+      <div class="hero-content">
 
-  <a href="#projects" class="btn">Explore My Work</a>
-</section>
+        <div class="hero-text reveal">
 
-    <section id="about">
-  <h2>About <span>Me</span></h2>
+          <p class="eyebrow">
+            Welcome to my digital space
+          </p>
 
-  <p class="description">
-    I'm Jodhi Elanthiraiyan, a second-year
-    B.E. Computer Science and Engineering student
-    at V S B College of Engineering Technical Campus.
+          <h1>
+            Hi, I'm <span class="accent">Jodhi</span>.
+          </h1>
 
-    I have an interest in software development,
-    networking and cybersecurity. I enjoy learning
-    new technologies and developing practical
-    technical skills through hands-on projects.
-  </p>
-</section>
+          <h2>
+            <span id="typing"></span>
+          </h2>
 
-    <section id="skills">
-      <h2>My <span>Skills</span></h2>
+          <p class="hero-description">
+            I'm a Computer Science and Engineering student
+            passionate about technology, programming,
+            networking and cybersecurity.
 
-      <div class="skills">
+            I enjoy learning new technologies and
+            building practical projects.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn">
+              Explore Projects →
+            </a>
+
+            <a href="#contact" class="btn-outline">
+              Let's Connect
+            </a>
+          </div>
+
+        </div>
+
+        <div class="profile-wrapper reveal">
+
+          <div class="profile-circle">
+            <div class="profile-inner">
+              <strong>JE</strong>
+              <span>YOUR PHOTO</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section container reveal" id="about">
+
+      <h2 class="section-title">
+        About <span class="accent">Me</span>
+      </h2>
+
+      <p class="section-subtitle">
+        A little introduction about myself.
+      </p>
+
+      <div class="about-box">
+
+        <p>
+          Hello! I'm <strong>Jodhi Elanthiraiyan</strong>,
+          a second-year B.E. Computer Science and
+          Engineering student.
+        </p>
+
+        <p>
+          I'm interested in software development,
+          cybersecurity and computer networks.
+          I believe in learning through practice,
+          experimenting with technology and
+          continuously improving my skills.
+        </p>
+
+        <p>
+          My goal is to develop strong technical
+          foundations and create useful projects
+          while exploring the world of technology.
+        </p>
+
+        <div class="education">
+          <strong>Current Education</strong><br>
+          B.E. Computer Science and Engineering – II Year<br>
+          V S B College of Engineering Technical Campus
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS SECTION -->
+
+    <section class="section container reveal" id="skills">
+
+      <h2 class="section-title">
+        Technical <span class="accent">Skills</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Technologies and areas I'm learning and exploring.
+      </p>
+
+      <div class="grid">
+
         <div class="card">
-          <h3>HTML & CSS</h3>
-          <p>Building and styling responsive websites.</p>
+          <div class="card-icon">💻</div>
+          <h3>Programming</h3>
+          <p>Programming fundamentals and logical problem solving.</p>
+
+          <div class="skill-tags">
+            <span>Java</span>
+          </div>
         </div>
 
         <div class="card">
-          <h3>JavaScript</h3>
-          <p>Learning interactive web development.</p>
+          <div class="card-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Creating web pages and learning front-end development.</p>
+
+          <div class="skill-tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+          </div>
         </div>
 
         <div class="card">
-          <h3>Java</h3>
-          <p>Programming fundamentals and problem solving.</p>
-        </div>
-
-        <div class="card">
+          <div class="card-icon">🔐</div>
           <h3>Cybersecurity</h3>
-          <p>Learning network security and security analysis.</p>
-        </div>
-      </div>
-    </section>
+          <p>Exploring security concepts and practical network analysis.</p>
 
-    <section id="projects">
-      <h2>My <span>Projects</span></h2>
-
-      <div class="projects">
-        <div class="card">
-          <h3>Network Analysis</h3>
-          <p>
-            Practical network traffic analysis using Wireshark.
-          </p>
-          <a class="project-link" href="#">
-            Add project link →
-          </a>
+          <div class="skill-tags">
+            <span>Wireshark</span>
+            <span>Network Security</span>
+          </div>
         </div>
 
         <div class="card">
-          <h3>Web Portfolio</h3>
-          <p>
-            My personal portfolio built using HTML and CSS.
-          </p>
-          <a class="project-link" href="#">
-            View project →
-          </a>
+          <div class="card-icon">🖧</div>
+          <h3>Computer Networks</h3>
+          <p>Learning network protocols, traffic and communication.</p>
+
+          <div class="skill-tags">
+            <span>HTTP</span>
+            <span>HTTPS</span>
+            <span>ICMP</span>
+          </div>
         </div>
+
       </div>
+
     </section>
 
-    <section class="contact" id="contact">
-  <h2>Get In <span>Touch</span></h2>
+    <!-- PROJECTS SECTION -->
 
-  <p>Let's connect and explore opportunities!</p>
+    <section class="section container reveal" id="projects">
 
-  <a class="btn"
-     href="mailto:jodhi.elanthiraiyan@gmail.com">
-     Email Me
-  </a>
+      <h2 class="section-title">
+        Featured <span class="accent">Projects</span>
+      </h2>
 
-  <div class="skills">
-    <div class="card">
-      <h3>LinkedIn</h3>
-      <a class="project-link"
-         href="https://www.linkedin.com/in/jodhi-e/"
-         target="_blank" rel="noopener noreferrer">
-         Visit LinkedIn →
-      </a>
-    </div>
+      <p class="section-subtitle">
+        Practical work and projects from my learning journey.
+      </p>
 
-    <div class="card">
-      <h3>GitHub</h3>
-      <a class="project-link"
-         href="https://github.com/JODHI-E"
-         target="_blank" rel="noopener noreferrer">
-         Visit GitHub →
-      </a>
-    </div>
-  </div>
-</section>
+      <div class="grid">
+
+        <div class="card project-card">
+
+          <div class="card-icon">🔍</div>
+
+          <h3>Network Traffic Analysis</h3>
+
+          <p>
+            Analyzing network packets using Wireshark,
+            exploring HTTP, HTTPS and ICMP traffic
+            and understanding network communication.
+          </p>
+
+          <div class="skill-tags">
+            <span>Wireshark</span>
+            <span>Networking</span>
+            <span>Cybersecurity</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/JODHI-E"
+             target="_blank"
+             rel="noopener noreferrer">
+            Explore on GitHub →
+          </a>
+
+        </div>
+
+        <div class="card project-card">
+
+          <div class="card-icon">🌐</div>
+
+          <h3>Personal Portfolio Website</h3>
+
+          <p>
+            A responsive personal portfolio built
+            using HTML, CSS and JavaScript and
+            published using GitHub Pages.
+          </p>
+
+          <div class="skill-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/JODHI-E/JODHI-E.github.io"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Source Code →
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EDUCATION SECTION -->
+
+    <section class="section container reveal" id="education">
+
+      <h2 class="section-title">
+        My <span class="accent">Education</span>
+      </h2>
+
+      <p class="section-subtitle">
+        My academic journey.
+      </p>
+
+      <div class="card education-card">
+
+        <small>UNDERGRADUATE · CURRENTLY STUDYING</small>
+
+        <h3>Bachelor of Engineering</h3>
+
+        <p>
+          Computer Science and Engineering
+        </p>
+
+        <p>
+          V S B College of Engineering Technical Campus
+        </p>
+
+        <p>
+          Second Year
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section container reveal" id="contact">
+
+      <div class="contact-box">
+
+        <p class="eyebrow">LET'S CONNECT</p>
+
+        <h2 class="section-title">
+          Have a project in <span class="accent">mind?</span>
+        </h2>
+
+        <p>
+          I'm always interested in learning,
+          connecting with technology enthusiasts
+          and exploring new opportunities.
+        </p>
+
+        <a class="btn"
+           href="mailto:jodhi.elanthiraiyan@gmail.com">
+          Send Me an Email →
+        </a>
+
+        <div class="social-links">
+
+          <a href="https://github.com/JODHI-E"
+             target="_blank"
+             rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+
+          <a href="https://www.linkedin.com/in/jodhi-e/"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+
+          <a href="mailto:jodhi.elanthiraiyan@gmail.com">
+            Email ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
-    <p>© 2026 Jodhi Elanthiraiyan. All rights reserved.</p>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Jodhi Elanthiraiyan.
+        Built with HTML, CSS & JavaScript.
+      </p>
+    </div>
   </footer>
+
+  <script>
+
+    // ===== TYPING ANIMATION =====
+
+    const typingElement = document.getElementById("typing");
+
+    const roles = [
+      "CSE Student",
+      "Developer",
+      "Cybersecurity Enthusiast",
+      "Technology Explorer"
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+
+      const currentRole = roles[roleIndex];
+
+      if (deleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      typingElement.textContent =
+        currentRole.substring(0, charIndex);
+
+      let speed = deleting ? 45 : 85;
+
+      if (!deleting && charIndex === currentRole.length) {
+        deleting = true;
+        speed = 1400;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 350;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+
+
+    // ===== SCROLL REVEAL =====
+
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver(
+        (entries, observer) => {
+
+          entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+
+          });
+
+        },
+        { threshold: 0.12 }
+      );
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    }
+
+
+    // ===== MOBILE MENU =====
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen =
+        navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+      });
+
+    });
+
+
+    // ===== CURRENT YEAR =====
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
 
 </body>
 </html>
